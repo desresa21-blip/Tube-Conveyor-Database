@@ -200,3 +200,13 @@ test('partial syncQueue failure keeps failed item in queue and returns error sum
   assertEqual(res.remaining, 1);
   assertTrue(Boolean(res.error), 'syncQueue should report error string on partial failure');
 });
+
+test('storage.loadGasUrl falls back to defaultGasUrl when unset and respects explicit empty override', () => {
+  const backend = makeMemoryBackend();
+  const s = createStorage(backend, { defaultGasUrl: 'https://example.invalid/gas' });
+  assertEqual(s.loadGasUrl(), 'https://example.invalid/gas');
+  s.saveGasUrl('');
+  assertEqual(s.loadGasUrl(), '');
+  s.saveGasUrl('https://other.invalid/gas');
+  assertEqual(s.loadGasUrl(), 'https://other.invalid/gas');
+});

@@ -1,3 +1,5 @@
+import { DEFAULT_SETTINGS } from './config.js';
+
 const PREFIX = 'tc_idler_v1_';
 
 function generateTxId() {
@@ -7,7 +9,8 @@ function generateTxId() {
   return `tx-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-export function createStorage(backend = typeof window !== 'undefined' ? window.localStorage : null) {
+export function createStorage(backend = typeof window !== 'undefined' ? window.localStorage : null, options = {}) {
+  const defaultGasUrl = options.defaultGasUrl !== undefined ? options.defaultGasUrl : (DEFAULT_SETTINGS.gas_url || '');
   function readJson(key, fallback) {
     if (!backend) return fallback;
     try {
@@ -57,8 +60,9 @@ export function createStorage(backend = typeof window !== 'undefined' ? window.l
     },
 
     loadGasUrl: () => {
-      if (!backend) return '';
-      return backend.getItem(PREFIX + 'gas_url') || '';
+      if (!backend) return defaultGasUrl;
+      const saved = backend.getItem(PREFIX + 'gas_url');
+      return saved !== null ? saved : defaultGasUrl;
     },
     saveGasUrl: (url) => {
       if (!backend) return;

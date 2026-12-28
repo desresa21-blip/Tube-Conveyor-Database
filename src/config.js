@@ -46,5 +46,5 @@ export const DEFAULT_SETTINGS = {
   total_pps: TOTAL_PPS,
   left_label: 'Sisi Barat',
   right_label: 'Sisi Timur',
-  gas_url: ''
+  gas_url: 'https://script.google.com/macros/s/AKfycbwXODSMmDVAmAZl8ZfwG_HdDV5CbCFT4HFGPA-PjgZ_HYl29yobRr6h_-TtN7oL4PCS/exec'
 };
