@@ -1,0 +1,15 @@
+{
+  "name": "Tube Conveyor Roller Log",
+  "short_name": "TC Idler Log",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d4ed8'/><text x='32' y='41' text-anchor='middle' font-size='26' font-weight='bold' fill='white' font-family='sans-serif'>TC</text></svg>",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RUNNING</title>
+</head>
+<body>
+  <pre id="test-output">Running tests...</pre>
+  <script type="module">
+    import { runAllTests } from './assert.js';
+
+    const params = new URLSearchParams(location.search);
+    const onlyParam = params.get('only');
+    const suites = onlyParam ? onlyParam.split(',').map(s => s.trim()) : ['config', 'domain', 'offline', 'charts'];
+
+    const outEl = document.getElementById('test-output');
+    try {
+      for (const s of suites) {
+        await import(`./${s}.test.js`);
+      }
+      const res = await runAllTests();
+      const summary = `Total: ${res.total}, Passed: ${res.passed}, Failed: ${res.failed}`;
+      outEl.textContent = [summary, ...res.lines].join('\n');
+      document.title = res.failed === 0 && res.total > 0 ? 'TESTS_PASS' : 'TESTS_FAIL';
+    } catch (err) {
+      outEl.textContent = `LOAD_OR_BOOT_ERROR: ${err && err.stack ? err.stack : err}`;
+      document.title = 'TESTS_FAIL';
+    }
+  </script>
+</body>
+</html>

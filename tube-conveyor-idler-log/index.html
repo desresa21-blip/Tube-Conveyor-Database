@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Tube Conveyor Roller Log · Portal Maintenance</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- LOGIN PORTAL (Account/Login Role Routing) -->
+  <section id="view-login" class="login-page">
+    <div class="card login-box">
+      <div class="login-brand">
+        <div class="brand-mark">TC</div>
+        <div>
+          <h1 style="margin:0;font-size:1.1rem;">Tube Conveyor Roller Log</h1>
+          <p class="muted text-xs" style="margin:2px 0 0;">Sistem History &amp; Maintenance Idler · Google Drive</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <div>
+          <h2 style="margin:0;font-size:1rem;">Masuk ke Akun Anda</h2>
+          <p class="muted text-xs" style="margin:4px 0 0;">Akses menyesuaikan peran akun: Teknisi (HP) atau Admin SI/Engineer.</p>
+        </div>
+
+        <div>
+          <label class="field-label" for="login-username">Username / ID Karyawan</label>
+          <input id="login-username" class="input" type="text" autocomplete="username" required placeholder="Contoh: rizal.tech atau admin.si" />
+        </div>
+
+        <div>
+          <label class="field-label" for="login-password">Password / PIN</label>
+          <input id="login-password" class="input" type="password" autocomplete="current-password" required placeholder="Masukkan password..." />
+        </div>
+
+        <p id="login-error" class="alert-bar alert-danger hidden" style="margin:0;"></p>
+
+        <button id="btn-login-submit" type="submit" class="btn btn-primary btn-block">
+          Masuk Aplikasi
+        </button>
+
+        <div id="demo-login-hint" class="subcard text-xs" style="margin-top:4px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong id="login-mode-badge">Mode Demo Lokal (Belum Terhubung GAS)</strong>
+            <button type="button" id="btn-toggle-gas-setup" class="btn btn-sm">Atur URL Drive</button>
+          </div>
+          <div id="demo-quick-buttons" class="seg-2">
+            <button type="button" id="btn-demo-tech" class="btn btn-sm">Demo Teknisi</button>
+            <button type="button" id="btn-demo-admin" class="btn btn-sm">Demo Admin SI</button>
+          </div>
+          <div id="login-gas-panel" class="hidden" style="margin-top:10px;">
+            <label class="field-label" for="login-gas-url">Google Apps Script Web App URL</label>
+            <div style="display:flex;gap:6px;">
+              <input id="login-gas-url" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button type="button" id="btn-save-login-gas" class="btn btn-primary btn-sm">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED APP SHELL -->
+  <div id="app-shell" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <div class="brand-mark" style="width:38px;height:38px;font-size:0.9rem;">TC</div>
+          <div style="min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.98rem;">Tube Conveyor Log</strong>
+              <span id="hdr-role-badge" class="badge badge-info"></span>
+              <span id="hdr-conn-badge" class="badge badge-ok">Online</span>
+            </div>
+            <div class="muted text-xs">
+              Akun: <strong id="hdr-user-name"></strong> · <span id="hdr-sync-mode"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div id="admin-view-switch" class="hidden" style="display:flex;gap:6px;">
+            <button type="button" id="btn-switch-admin" class="btn btn-sm btn-primary">Panel Admin</button>
+            <button type="button" id="btn-switch-tech" class="btn btn-sm">Input Lapangan</button>
+          </div>
+          <button type="button" id="btn-theme-toggle" class="btn btn-sm" title="Ubah mode terang/gelap">Mode Gelap</button>
+          <button type="button" id="btn-refresh-data" class="btn btn-sm">Muat Ulang</button>
+          <button type="button" id="btn-logout" class="btn btn-sm btn-danger">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- Offline Queue Banner -->
+      <div id="global-offline-bar" class="alert-bar alert-warn hidden" style="margin-bottom:14px;">
+        <span id="global-offline-text"></span>
+        <button type="button" id="btn-sync-queue" class="btn btn-sm btn-primary">Sinkronkan Sekarang</button>
+      </div>
+
+      <!-- TECHNICIAN FIELD VIEW -->
+      <section id="view-tech" class="hidden"></section>
+
+      <!-- ADMIN / SI ENGINEER CONSOLE -->
+      <section id="view-admin" class="hidden"></section>
+    </main>
+  </div>
+
+  <!-- CONFIRMATION MODAL BEFORE SUBMIT -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h3 id="confirm-title" style="margin:0 0 4px;font-size:1.05rem;">Konfirmasi Ulang Data</h3>
+      <p class="muted text-xs" style="margin:0 0 12px;">Periksa kembali rincian di bawah ini sebelum disimpan ke bank data:</p>
+      <div id="confirm-summary" class="subcard" style="margin-bottom:12px;"></div>
+      <p id="confirm-warning" class="alert-bar alert-warn hidden" style="margin:0 0 12px;"></p>
+      <p style="margin:0 0 14px;font-weight:700;text-align:center;font-size:0.92rem;">
+        Apakah data yang akan disubmit sudah sesuai?
+      </p>
+      <div class="seg-2">
+        <button type="button" id="btn-confirm-cancel" class="btn">Periksa Lagi</button>
+        <button type="button" id="btn-confirm-ok" class="btn btn-primary">Ya, Sudah Sesuai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN EDIT MODAL -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="edit-title" style="margin:0;font-size:1.05rem;">Edit Catatan Penggantian</h3>
+        <button type="button" id="btn-edit-close" class="btn btn-sm">Tutup</button>
+      </div>
+      <form id="edit-form" class="form-stack">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" for="edit-gallery">Gallery (1–249)</label>
+            <input id="edit-gallery" class="input" type="number" min="1" max="249" required />
+          </div>
+          <div>
+            <label class="field-label" for="edit-pp">Plate (1–10)</label>
+            <input id="edit-pp" class="input" type="number" min="1" max="10" required />
+          </div>
+          <div>
+            <label class="field-label" for="edit-idler">Idler (1–12)</label>
+            <input id="edit-idler" class="input" type="number" min="1" max="12" required />
+          </div>
+        </div>
+        <div class="seg-2">
+          <div>
+            <label class="field-label" for="edit-size">Ukuran</label>
+            <select id="edit-size" class="select">
+              <option value="Normal">Normal</option>
+              <option value="Heavy">Heavy</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="edit-cond">Kondisi</label>
+            <select id="edit-cond" class="select">
+              <option value="Baru">Baru</option>
+              <option value="Refurbish">Refurbish</option>
+            </select>
+          </div>
+        </div>
+        <div class="seg-2">
+          <div>
+            <label class="field-label" for="edit-date">Tanggal</label>
+            <input id="edit-date" class="input" type="date" required />
+          </div>
+          <div>
+            <label class="field-label" for="edit-fate">Status Roller Lama</label>
+            <select id="edit-fate" class="select">
+              <option value="Antrean Refurbish">Antrean Refurbish</option>
+              <option value="Scrap">Scrap</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="edit-cause">Penyebab Kerusakan</label>
+          <input id="edit-cause" class="input" type="text" />
+        </div>
+        <div>
+          <label class="field-label" for="edit-note">Catatan</label>
+          <input id="edit-note" class="input" type="text" />
+        </div>
+        <div class="seg-2">
+          <button type="button" id="btn-edit-cancel" class="btn">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
