@@ -1,6 +1,6 @@
 {
-  "name": "Tube Conveyor Roller Log",
-  "short_name": "TC Idler Log",
+  "name": "Tube Conveyor Reporting",
+  "short_name": "TC Reporting",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f1f5f9",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tc-idler-log-v1';
+const CACHE_NAME = 'tc-idler-log-v2';
 const ASSETS = [
   './',
   './index.html',
